@@ -81,7 +81,7 @@ public final class Sorter {
         for (int i = 1; i < a.length; i++) {
             T key = a[i];
             int j = i - 1;
-            while (j > 0 && c.compare(a[j], key) > 0) {
+            while (j >= 0 && c.compare(a[j], key) > 0) {
                 a[j + 1] = a[j];
                 j--;
             }
