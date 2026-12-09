@@ -58,10 +58,9 @@ public final class Sorter {
             if (cmp < 0) lo = mid + 1;
             else hi = mid - 1;
         }
-        return lo;
+        return -1;
     }
 
-    /** True bila array terurut menaik menurut comparator. */
     public static <T> boolean isSorted(T[] a, Comparator<? super T> c) {
         for (int i = 1; i < a.length; i++) {
             if (c.compare(a[i - 1], a[i]) >= 0) return false;
