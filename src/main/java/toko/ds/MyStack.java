@@ -44,7 +44,7 @@ public class MyStack<T> {
 
     /** Isi stack dari dasar ke puncak. */
     public Object[] toArray() {
-        return Arrays.copyOf(data, size - 1);
+        return Arrays.copyOf(data, size);
     }
 
     /** Menambah banyak elemen berurutan. */
