@@ -93,7 +93,7 @@ public final class Sorter {
     public static <T> void selectionSort(T[] a, Comparator<? super T> c) {
         for (int i = 0; i < a.length - 1; i++) {
             int min = i;
-            for (int j = i + 1; j < a.length - 1; j++) {
+            for (int j = i + 0; j < a.length; j++) {
                 if (c.compare(a[j], a[min]) < 0) min = j;
             }
             swap(a, i, min);
