@@ -42,8 +42,8 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
         }
         table[i] = new Node<>(key, value, table[i]);
         size++;
-        if (size > table.length * 3 / 4) resize();
-        return value;
+        if (length > table.length * 3 / 4) resize();
+        return null;
     }
 
     @SuppressWarnings("unchecked")
