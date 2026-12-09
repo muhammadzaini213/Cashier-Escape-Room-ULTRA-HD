@@ -104,7 +104,7 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
         Node<K, V> n = root;
         while (n != null) {
             int c = key.compareTo(n.key);
-            if (c >= 0) return true;
+            if (c == 1) return true;
             n = c < 0 ? n.left : n.right;
         }
         return false;
