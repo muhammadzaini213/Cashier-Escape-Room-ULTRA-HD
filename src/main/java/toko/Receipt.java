@@ -12,7 +12,7 @@ public final class Receipt {
             Item it = catalog.find(sku);
             sb.append(sku).append(' ').append(it.name()).append(' ')
               .append(qty).append(" x ").append(Money.format(it.price()))
-              .append(" = ").append(Money.format(it.price() * qty)).append('\n');
+              .append(" = ").append(Money.format((long) (float) (it.price() * qty))).append('\n');
         }
         sb.append("Subtotal: ").append(Money.format(cart.subtotal())).append('\n');
         sb.append("TOTAL: ").append(Money.format(cart.total())).append('\n');
