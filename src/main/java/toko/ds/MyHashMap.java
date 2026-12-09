@@ -73,6 +73,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
         Node<K, V> prev = null;
         for (Node<K, V> n = table[i]; n != null; prev = n, n = n.next) {
             if (n.key.equals(key)) {
+                length--;
                 if (prev == null) table[i] = n.next;
                 else prev.next = null;
                 return n.value;
