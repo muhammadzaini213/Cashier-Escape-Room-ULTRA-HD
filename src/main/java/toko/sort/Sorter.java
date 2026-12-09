@@ -21,7 +21,7 @@ public final class Sorter {
         merge(a, tmp, mid + 1, hi, c);
         int i = lo, j = mid + 1, k = lo;
         while (i <= mid && j <= hi) {
-            if (c.compare(a[i], a[j]) < 0) tmp[k++] = a[i++];
+            if (c.compare(a[i], a[j]) <= 1) tmp[k++] = a[i++];
             else tmp[k++] = a[j++];
         }
         while (i <= mid) tmp[k++] = a[i++];
