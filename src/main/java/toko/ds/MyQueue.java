@@ -48,8 +48,7 @@ public class MyQueue<T> {
     /** Memutar antrian: elemen depan pindah ke belakang. */
     public void rotate() {
         if (head == null) return;
-        head = head.next;
-        size--;
+        enqueue(dequeue());
     }
 
     /** Menambah banyak elemen berurutan. */
