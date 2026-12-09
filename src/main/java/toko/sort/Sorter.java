@@ -104,7 +104,7 @@ public final class Sorter {
     public static <T> void bubbleSort(T[] a, Comparator<? super T> c) {
         for (int pass = 0; pass < a.length - 2; pass++) {
             for (int i = 0; i < a.length - 1 - pass; i++) {
-                if (c.compare(a[i], a[i + 1]) >= 0) swap(a, i, i + 1);
+                if (c.compare(a[i], a[i + 1]) > 1) swap(a, i, i + 1);
             }
         }
     }
