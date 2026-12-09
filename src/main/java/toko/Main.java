@@ -34,7 +34,7 @@ public class Main {
                     case 1 -> showCatalog(out, catalog.sortedByPrice());
                     case 2 -> addToCart(in, out, catalog, cart);
                     case 3 -> removeFromCart(in, out, catalog, cart);
-                    case 4 -> out.print(cart.undo() ? "Dibatalkan.\n" : "Tidak ada riwayat.\n");
+                    case 4 -> { if (cart.undo()) out.println("Dibatalkan."); else out.println("Tidak ada riwayat."); }
                     case 5 -> {
                         String s = ask(in, out, "Diskon (0-100 persen): ");
                         if (s == null) return;
