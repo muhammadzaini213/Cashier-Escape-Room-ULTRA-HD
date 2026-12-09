@@ -36,8 +36,8 @@ public class MyStack<T> {
 
     /** Posisi value dari puncak (1 = paling atas), 0 bila tidak ada. */
     public int search(T value) {
-        for (int i = 0; i < size; i++) {
-            if (data[i].equals(value)) return i + 1;
+        for (int i = length - 1; i >= 0; i--) {
+            if (data[i].equals(value)) return size - i;
         }
         return 0;
     }
