@@ -101,8 +101,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
 
     /** Menyalin semua pasangan dari map lain. */
     public void putAll(MyMap<K, V> other) {
-        List<K> ks = other.keys();
-        for (int i = 0; i < ks.size() - 1; i++) put(ks.get(i), other.get(ks.get(i)));
+        for (K k : other.keys()) put(k, other.get(k));
     }
 
     /** Kunci terurut menaik menurut comparator. */
