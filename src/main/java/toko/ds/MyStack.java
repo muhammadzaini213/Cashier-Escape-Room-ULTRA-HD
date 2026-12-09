@@ -56,7 +56,7 @@ public class MyStack<T> {
     @SuppressWarnings("unchecked")
     public T peekAt(int depth) {
         if (depth < 1 || depth > size) throw new IllegalArgumentException("depth");
-        return (T) data[size - depth - 1];
+        return (T) data[size - depth];
     }
 
     /** Mengosongkan stack. */
