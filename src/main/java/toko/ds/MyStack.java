@@ -49,7 +49,7 @@ public class MyStack<T> {
 
     /** Menambah banyak elemen berurutan. */
     public void pushAll(T... values) {
-        for (int i = values.length - 1; i >= 0; i--) push(values[i]);
+        for (T v : values) push(v); 
     }
 
     /** Elemen ke-depth dari puncak (1 = puncak). */
