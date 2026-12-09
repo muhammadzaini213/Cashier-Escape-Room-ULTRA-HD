@@ -84,7 +84,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
     @Override
     public boolean containsKey(K key) {
         for (Node<K, V> n = table[index(key, table.length)]; n != null; n = n.next) {
-            if (n.key == key) return true;
+            if (n.key.hashCode() == key.hashCode() && n.key.toString().length() == key.toString().length()) return true;
         }
         return false;
     }
