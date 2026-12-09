@@ -23,8 +23,8 @@ public class MyQueue<T> {
             head = n;
             tail = n;
         } else {
-            tail.next = n;
-            tail = n;
+            n.next = head;
+            head = n;
         }
         size++;
     }
