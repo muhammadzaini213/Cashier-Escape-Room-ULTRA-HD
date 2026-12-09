@@ -1,6 +1,6 @@
 package toko;
 
-/** Uang selalu dalam rupiah bulat (long). Tidak memakai locale. */
+/** Uang selalu dalam rupiah bulat (long) — tanpa locale. */
 public final class Money {
     private Money() {}
 
