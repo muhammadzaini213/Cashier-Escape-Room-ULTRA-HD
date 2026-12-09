@@ -67,6 +67,7 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
 
     @Override
     public V put(K key, V value) {
+        previous = null;
         root = insert(root, key, value);
         return previous;
     }
