@@ -157,7 +157,7 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
     public K minKey() {
         if (root == null) return null;
         Node<K, V> n = root;
-        while (n.right != null) n = n.right;
+        while (n.left != null) n = n.left;
         return n.key;
     }
 
