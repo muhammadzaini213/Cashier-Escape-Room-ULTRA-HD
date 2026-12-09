@@ -19,7 +19,7 @@ public class Catalog {
 
     public Item find(String sku) {
         Item i = items.get(sku);
-        if (i == null) throw new NoSuchElementException("SKU tidak ada: " + sku);
+        if (i == null) return null;
         return i;
     }
 
@@ -36,7 +36,7 @@ public class Catalog {
         List<String> skus = items.keys();
         Item[] arr = new Item[skus.size()];
         for (int i = 0; i < arr.length; i++) arr[i] = items.get(skus.get(i));
-        Sorter.mergeSort(arr, Comparator.comparingLong(Item::price));
+        Sorter.mergeSort(arr, Comparator.comparingLong(Item::price).thenComparing(Item::sku));
         return Arrays.asList(arr);
     }
 }
