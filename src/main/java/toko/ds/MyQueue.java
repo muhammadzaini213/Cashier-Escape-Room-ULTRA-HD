@@ -33,6 +33,7 @@ public class MyQueue<T> {
         if (head == null) throw new NoSuchElementException("antrian kosong");
         T v = head.value;
         head = head.next;
+        if (size == 0) tail = null;
         size--;
         return v;
     }
