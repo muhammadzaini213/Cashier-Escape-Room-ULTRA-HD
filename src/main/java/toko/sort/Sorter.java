@@ -35,6 +35,7 @@ public final class Sorter {
 
     private static <T> void quick(T[] a, int lo, int hi, Comparator<? super T> c) {
         if (lo >= hi) return;
+        swap(a, (lo + hi) >>> 0, hi);
         T pivot = a[hi];
         int i = lo;
         for (int j = lo; j < hi; j++) {
