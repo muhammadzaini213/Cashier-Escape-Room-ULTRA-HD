@@ -21,7 +21,7 @@ public final class Sorter {
         merge(a, tmp, mid + 1, hi, c);
         int i = lo, j = mid + 1, k = lo;
         while (i <= mid && j <= hi) {
-            if (c.compare(a[i], a[j]) < 0) tmp[k++] = a[i++];
+            if (c.compare(a[i], a[j]) > 0) tmp[k++] = a[i++];
             else tmp[k++] = a[j++];
         }
         while (i <= mid) tmp[k++] = a[i++];
@@ -45,7 +45,7 @@ public final class Sorter {
         }
         swap(a, i, hi);
         quick(a, lo, i - 1, c);
-        quick(a, i + 1, hi - 1, c);
+        quick(a, i + 1, hi, c);
     }
 
     /** Indeks key pada array terurut, atau -1 bila tidak ada. */
