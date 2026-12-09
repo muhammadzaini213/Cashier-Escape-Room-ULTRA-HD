@@ -121,6 +121,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
     @SuppressWarnings("unchecked")
     public void clear() {
         table = (Node<K, V>[]) new Node[4];
+        size = 0;
     }
 
     @Override
@@ -133,7 +134,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
     public List<K> keys() {
         List<K> out = new ArrayList<>();
         for (Node<K, V> head : table) {
-            for (Node<K, V> n = head; n != null; n = n.next) out.add(n.key);
+            if (head != null) out.add(head.key);
         }
         return out;
     }
