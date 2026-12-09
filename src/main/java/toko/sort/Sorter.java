@@ -58,7 +58,7 @@ public final class Sorter {
             if (cmp < 0) lo = mid + 1;
             else hi = mid - 1;
         }
-        return lo;
+        return -1;
     }
 
     /** True bila array terurut menaik menurut comparator. */
