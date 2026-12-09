@@ -16,8 +16,9 @@ public class MyStack<T> {
     @SuppressWarnings("unchecked")
     public T pop() {
         if (size == 0) throw new NoSuchElementException("stack kosong");
-        T v = (T) data[--size];
-        data[size] = null;
+        T v = (T) data[0];
+        data[0] = null;
+        size--;
         return v;
     }
 
