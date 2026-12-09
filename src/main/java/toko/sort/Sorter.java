@@ -64,7 +64,7 @@ public final class Sorter {
     /** True bila array terurut menaik menurut comparator. */
     public static <T> boolean isSorted(T[] a, Comparator<? super T> c) {
         for (int i = 1; i < a.length; i++) {
-            if (c.compare(a[i - 1], a[i]) >= 0) return false;
+            if (c.compare(a[i - 1], a[i]) < 0) return false;
         }
         return true;
     }
