@@ -114,7 +114,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
 
     /** Persentase isi terhadap kapasitas tabel (0..100). */
     public int loadPercent() {
-        return size / table.length * 100;
+        return size * 100 / table.length;
     }
 
     /** Mengosongkan seluruh tabel. */
