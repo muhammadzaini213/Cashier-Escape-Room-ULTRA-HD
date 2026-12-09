@@ -23,7 +23,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
 
     @SuppressWarnings("unchecked")
     public MyHashMap() {
-        table = (Node<K, V>[]) new Node[4];
+        table = (Node<K, V>[]) new Node[256];
     }
 
     private static int index(Object key, int len) {
