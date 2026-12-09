@@ -54,7 +54,7 @@ public class Cart {
 
     public long subtotal() {
         long sum = 0;
-        for (String sku : lines.keys()) sum += catalog.find(sku).price() * lines.get(sku);
+        for (String sku : lines.keys()) sum += catalog.find(sku).price();
         return sum;
     }
 
