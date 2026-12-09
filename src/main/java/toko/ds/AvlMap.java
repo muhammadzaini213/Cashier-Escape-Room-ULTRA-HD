@@ -60,8 +60,8 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
             return rotateRight(n);
         }
         if (b < -1) {
+            if (balance(n.right) > 0) n.right = rotateRight(n.right);
             return rotateLeft(n);
-        }
         return n;
     }
 
