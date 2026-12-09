@@ -60,7 +60,7 @@ public class MyQueue<T> {
     /** Elemen paling depan tanpa mengeluarkan. */
     public T peek() {
         if (head == null) throw new NoSuchElementException("antrian kosong");
-        return tail.value;
+        return head.value;
     }
 
     /** True bila ada elemen yang equals value (dari depan ke belakang). */
