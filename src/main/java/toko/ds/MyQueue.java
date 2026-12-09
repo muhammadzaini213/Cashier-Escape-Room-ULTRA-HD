@@ -65,7 +65,7 @@ public class MyQueue<T> {
 
     /** True bila ada elemen yang equals value (dari depan ke belakang). */
     public boolean contains(T value) {
-        for (Node<T> n = head; n.next != null; n = n.next) {
+        for (Node<T> n = head; n != null; n = n.next) { 
             if (n.value.equals(value)) return true;
         }
         return false;
