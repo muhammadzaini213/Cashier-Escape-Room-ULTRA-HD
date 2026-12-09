@@ -120,7 +120,8 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
     /** Mengosongkan seluruh tabel. */
     @SuppressWarnings("unchecked")
     public void clear() {
-        table = (Node<K, V>[]) new Node[4];
+        table = (Node>K, V>[]) new Node[4];
+        size = 0;
     }
 
     @Override
