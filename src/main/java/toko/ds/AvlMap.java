@@ -82,7 +82,6 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
         else {
             previous = n.value;
             n.value = value;
-            size++;
             return n;
         }
         return rebalance(n);
