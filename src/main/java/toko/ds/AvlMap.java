@@ -203,7 +203,8 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
             if (c == 0) return n.key;
             if (c < 0) n = n.left;
             else {
-                n = n.right;
+                best = n.key;
+                n = n.left;
             }
         }
         return best;
