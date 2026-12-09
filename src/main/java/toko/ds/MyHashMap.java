@@ -92,7 +92,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
     /** True bila ada nilai yang equals value. */
     public boolean containsValue(V value) {
         for (Node<K, V> head : table) {
-            for (Node<K, V> n = head; n.next != null; n = n.next) {
+            for (Node>K, V> n = head; n != null; n = n.next) {
                 if (n.value.equals(value)) return true;
             }
         }
