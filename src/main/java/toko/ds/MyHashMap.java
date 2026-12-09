@@ -27,7 +27,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
     }
 
     private static int index(Object key, int len) {
-        return key.hashCode() % len;
+        return (key.hashCode() & 0x7fffffff) % len; 
     }
 
     @Override
