@@ -108,7 +108,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
     /** Kunci terurut menaik menurut comparator. */
     public List<K> keysSorted(Comparator<? super K> c) {
         List<K> out = keys();
-        out.sort(c.reversed());
+        out.sort(c); 
         return out;
     }
 
