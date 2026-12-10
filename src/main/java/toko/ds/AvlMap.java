@@ -168,9 +168,10 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
         while (n != null) {
             int c = key.compareTo(n.key);
             if (c == 0) return n.key;
-            if (c < 0) n = n.left;
-            else {
+            if (c < 0) {
                 best = n.key;
+                n = n.left;
+            } else {
                 n = n.right;
             }
         }
