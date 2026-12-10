@@ -9,11 +9,21 @@ import java.util.List;
 
 /** Aplikasi kasir terminal berbasis menu angka. Output ASCII, pemisah baris "\n". */
 public class Main {
+    private static final String ANSI_RESET = "\u001B[0m";
+    private static final String ANSI_CYAN = "\u001B[36m";
+    private static final String ANSI_YELLOW = "\u001B[33m";
+    private static final String ANSI_GREEN = "\u001B[32m";
+    private static final String ANSI_RED = "\u001B[31m";
+
     public static void main(String[] args) throws IOException {
         run(new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)), System.out);
     }
 
     static void run(BufferedReader in, PrintStream out) throws IOException {
+        run(in, out, shouldUseColor(out == System.out && System.console() != null, System.getenv("NO_COLOR")));
+    }
+
+    static void run(BufferedReader in, PrintStream out, boolean color) throws IOException {
         Catalog catalog = new Catalog();
         catalog.add(new Item("A1", "Beras 5kg", 68000, 20));
         catalog.add(new Item("B2", "Minyak 1L", 17500, 30));
@@ -23,48 +33,63 @@ public class Main {
         OrderQueue orders = new OrderQueue();
 
         while (true) {
-            out.print("\n=== KASIR TOKO ===\n");
+            out.print("\n" + style("=== KASIR TOKO ===", ANSI_CYAN, color) + "\n");
             out.print("Keranjang: " + cart.lines().size() + " baris | Antrian: " + orders.waiting() + "\n");
-            out.print("1. Lihat katalog\n2. Tambah barang ke keranjang\n3. Hapus barang dari keranjang\n");
-            out.print("4. Undo\n5. Atur diskon\n6. Lihat struk\n7. Checkout\n8. Layani antrian\n0. Keluar\n");
-            String line = ask(in, out, "Pilih: ");
+            out.print(style("1. Lihat katalog\n2. Tambah barang ke keranjang\n3. Hapus barang dari keranjang\n"
+                + "4. Undo\n5. Atur diskon\n6. Lihat struk\n7. Checkout\n8. Layani antrian\n0. Keluar\n",
+                ANSI_CYAN, color));
+            String line = ask(in, out, "Pilih: ", color);
             if (line == null) return;
             try {
                 switch (parse(line)) {
-                    case 1 -> showCatalog(out, catalog.sortedByPrice());
-                    case 2 -> addToCart(in, out, catalog, cart);
-                    case 3 -> removeFromCart(in, out, catalog, cart);
-                    case 4 -> out.print(cart.undo() ? "Dibatalkan.\n" : "Tidak ada riwayat.\n");
+                    case 1 -> showCatalog(out, catalog.sortedByPrice(), color);
+                    case 2 -> addToCart(in, out, catalog, cart, color);
+                    case 3 -> removeFromCart(in, out, catalog, cart, color);
+                    case 4 -> {
+                        boolean undone = cart.undo();
+                        out.print(style(undone ? "Dibatalkan.\n" : "Tidak ada riwayat.\n",
+                            undone ? ANSI_GREEN : ANSI_YELLOW, color));
+                    }
                     case 5 -> {
-                        String s = ask(in, out, "Diskon (0-100 persen): ");
+                        String s = ask(in, out, "Diskon (0-100 persen): ", color);
                         if (s == null) return;
                         cart.setDiscountPercent(parse(s));
                     }
                     case 6 -> out.print(Receipt.render(cart, catalog));
                     case 7 -> {
                         if (cart.lines().size() == 0) {
-                            out.print("Keranjang kosong.\n");
+                            out.print(style("Keranjang kosong.\n", ANSI_YELLOW, color));
                         } else {
                             orders.submit(cart, catalog);
                             cart = new Cart(catalog);
-                            out.print("Struk masuk antrian (" + orders.waiting() + " menunggu).\n");
+                            out.print(style("Struk masuk antrian (" + orders.waiting() + " menunggu).\n",
+                                ANSI_GREEN, color));
                         }
                     }
-                    case 8 -> out.print(orders.waiting() == 0 ? "Antrian kosong.\n" : orders.serve());
+                    case 8 -> out.print(orders.waiting() == 0
+                        ? style("Antrian kosong.\n", ANSI_YELLOW, color) : orders.serve());
                     case 0 -> {
                         return;
                     }
-                    default -> out.print("Pilihan tidak valid.\n");
+                    default -> out.print(style("Pilihan tidak valid.\n", ANSI_RED, color));
                 }
             } catch (RuntimeException e) {
-                out.print("Error: " + e.getMessage() + "\n");
+                out.print(style("Error: " + e.getMessage() + "\n", ANSI_RED, color));
             }
         }
     }
 
-    private static void showCatalog(PrintStream out, List<Item> items) {
+    static boolean shouldUseColor(boolean hasConsole, String noColor) {
+        return hasConsole && (noColor == null || noColor.isEmpty());
+    }
+
+    private static String style(String text, String color, boolean enabled) {
+        return enabled ? color + text + ANSI_RESET : text;
+    }
+
+    private static void showCatalog(PrintStream out, List<Item> items, boolean color) {
         if (items.isEmpty()) {
-            out.print("Katalog kosong.\n");
+            out.print(style("Katalog kosong.\n", ANSI_YELLOW, color));
             return;
         }
         for (int i = 0; i < items.size(); i++) {
@@ -73,48 +98,50 @@ public class Main {
         }
     }
 
-    private static void addToCart(BufferedReader in, PrintStream out, Catalog catalog, Cart cart) throws IOException {
+    private static void addToCart(BufferedReader in, PrintStream out, Catalog catalog, Cart cart, boolean color)
+            throws IOException {
         List<Item> items = catalog.sortedByPrice();
-        showCatalog(out, items);
+        showCatalog(out, items, color);
         if (items.isEmpty()) return;
-        String n = ask(in, out, "Nomor barang (0 batal): ");
+        String n = ask(in, out, "Nomor barang (0 batal): ", color);
         if (n == null) return;
         int idx = parse(n);
         if (idx == 0) return;
         if (idx < 1 || idx > items.size()) {
-            out.print("Nomor tidak valid.\n");
+            out.print(style("Nomor tidak valid.\n", ANSI_RED, color));
             return;
         }
-        String q = ask(in, out, "Jumlah: ");
+        String q = ask(in, out, "Jumlah: ", color);
         if (q == null) return;
         cart.add(items.get(idx - 1).sku(), parse(q));
-        out.print("Ditambahkan.\n");
+        out.print(style("Ditambahkan.\n", ANSI_GREEN, color));
     }
 
-    private static void removeFromCart(BufferedReader in, PrintStream out, Catalog catalog, Cart cart) throws IOException {
+    private static void removeFromCart(BufferedReader in, PrintStream out, Catalog catalog, Cart cart, boolean color)
+            throws IOException {
         List<String> skus = cart.lines().keys();
         if (skus.isEmpty()) {
-            out.print("Keranjang kosong.\n");
+            out.print(style("Keranjang kosong.\n", ANSI_YELLOW, color));
             return;
         }
         for (int i = 0; i < skus.size(); i++) {
             String sku = skus.get(i);
             out.print((i + 1) + ". " + catalog.find(sku).name() + " x " + cart.lines().get(sku) + "\n");
         }
-        String n = ask(in, out, "Nomor baris (0 batal): ");
+        String n = ask(in, out, "Nomor baris (0 batal): ", color);
         if (n == null) return;
         int idx = parse(n);
         if (idx == 0) return;
         if (idx < 1 || idx > skus.size()) {
-            out.print("Nomor tidak valid.\n");
+            out.print(style("Nomor tidak valid.\n", ANSI_RED, color));
             return;
         }
         cart.remove(skus.get(idx - 1));
-        out.print("Dihapus.\n");
+        out.print(style("Dihapus.\n", ANSI_GREEN, color));
     }
 
-    private static String ask(BufferedReader in, PrintStream out, String label) throws IOException {
-        out.print(label);
+    private static String ask(BufferedReader in, PrintStream out, String label, boolean color) throws IOException {
+        out.print(style(label, ANSI_YELLOW, color));
         out.flush();
         return in.readLine();
     }
