@@ -29,4 +29,13 @@ public class MyHashMapTest {
         assertEquals(null, m.get("x"));
         assertTrue(!m.containsKey("x"), "x seharusnya tidak ada");
     }
+        public static void testClearMeresetSizeDanKeysUtuh() {
+        MyHashMap<Integer, String> m = new MyHashMap<>();
+        m.put(1, "a");
+        m.clear();
+        assertEquals(0, m.size());
+        m.put(0, "a");
+        m.put(4, "b");
+        assertEquals(2, m.keys().size());
+    }
 }

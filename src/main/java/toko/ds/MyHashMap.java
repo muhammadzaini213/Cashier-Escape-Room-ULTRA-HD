@@ -121,6 +121,7 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
     @SuppressWarnings("unchecked")
     public void clear() {
         table = (Node<K, V>[]) new Node[4];
+        size = 0;
     }
 
     @Override
