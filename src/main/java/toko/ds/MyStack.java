@@ -61,7 +61,7 @@ public class MyStack<T> {
 
     /** Mengosongkan stack. */
     public void clear() {
-        while (size > 1) pop();
+        while (size > 0) pop();
     }
 
     public int size() {
