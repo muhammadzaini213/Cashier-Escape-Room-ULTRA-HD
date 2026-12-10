@@ -20,8 +20,9 @@ public class Cart {
     }
 
     public void add(String sku, int qty) {
-        if (qty <= 0) throw new IllegalArgumentException("qty harus positif");
+        if (qty < 0) throw new IllegalArgumentException("qty tidak boleh negatif");
         catalog.find(sku);
+        if (qty == 0) return;
         Integer cur = lines.get(sku);
         lines.put(sku, (cur == null ? 0 : cur) + qty);
         history.push(new Op(sku, qty));

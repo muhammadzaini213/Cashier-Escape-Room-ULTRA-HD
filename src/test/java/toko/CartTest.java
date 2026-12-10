@@ -1,6 +1,9 @@
 package toko;
 
+import java.util.NoSuchElementException;
+
 import static toko.testkit.T.assertEquals;
+import static toko.testkit.T.assertThrows;
 
 public class CartTest {
     private static Catalog catalog() {
@@ -22,5 +25,17 @@ public class CartTest {
         cart.add("A1", 2);
         cart.undo();
         assertEquals(0L, cart.subtotal());
+    }
+
+    public static void testTambahNolTidakMengubahKeranjangAtauRiwayat() {
+        Cart cart = new Cart(catalog());
+        cart.add("A1", 0);
+        assertEquals(0, cart.lines().size());
+        assertEquals(0L, cart.subtotal());
+        assertThrows(NoSuchElementException.class, cart::undo);
+    }
+
+    public static void testJumlahNegatifTetapDitolak() {
+        assertThrows(IllegalArgumentException.class, () -> new Cart(catalog()).add("A1", -1));
     }
 }
