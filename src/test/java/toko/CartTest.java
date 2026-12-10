@@ -23,4 +23,15 @@ public class CartTest {
         cart.undo();
         assertEquals(0L, cart.subtotal());
     }
+
+    public static void testUndoTambahMenghapusBarisNol() {
+        Cart cart = new Cart(catalog());
+        cart.add("A1", 2);
+        cart.undo();
+        assertEquals(0, cart.lines().size());
+        assertEquals(null, cart.lines().get("A1"));
+    }
 }
+
+
+
