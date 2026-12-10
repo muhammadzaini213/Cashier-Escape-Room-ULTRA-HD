@@ -187,13 +187,12 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
     }
 
     /** Kunci terbesar, atau null bila kosong. */
-    public K maxKey() {
+        public K maxKey() {
         if (root == null) return null;
         Node<K, V> n = root;
-        while (n.left != null) n = n.left;
+        while (n.right != null) n = n.right;
         return n.key;
-    }
-
+    }   
     /** Kunci terbesar yang <= key, atau null bila tidak ada. */
     public K floorKey(K key) {
         Node<K, V> n = root;
