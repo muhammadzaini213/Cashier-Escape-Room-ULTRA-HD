@@ -1,16 +1,33 @@
 package toko;
 
 import java.io.BufferedReader;
+import java.io.Console;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.io.PrintStream;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-/** Aplikasi kasir terminal berbasis menu angka. Output ASCII, pemisah baris "\n". */
+/** Aplikasi kasir terminal berbasis menu angka. I/O mengikuti charset console; output memakai "\n". */
 public class Main {
     public static void main(String[] args) throws IOException {
-        run(new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)), System.out);
+        Charset charset = terminalCharset(System.console());
+        run(terminalInput(System.in, charset), terminalOutput(System.out, charset));
+    }
+
+    static Charset terminalCharset(Console console) {
+        return console == null ? StandardCharsets.UTF_8 : console.charset();
+    }
+
+    static BufferedReader terminalInput(InputStream input, Charset charset) {
+        return new BufferedReader(new InputStreamReader(input, charset));
+    }
+
+    static PrintStream terminalOutput(OutputStream output, Charset charset) {
+        return new PrintStream(output, true, charset);
     }
 
     static void run(BufferedReader in, PrintStream out) throws IOException {

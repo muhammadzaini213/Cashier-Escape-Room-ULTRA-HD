@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 
 import static toko.testkit.T.assertTrue;
 
-/** Aturan gaya proyek: uang long, output ASCII dengan "\n" eksplisit, I/O UTF-8 eksplisit. */
+/** Aturan gaya proyek: uang long, source ASCII, dan I/O dengan charset eksplisit. */
 public class PolicyTest {
     private static List<Path> sources() throws IOException {
         try (Stream<Path> s = Files.walk(Path.of("src", "main", "java"))) {
