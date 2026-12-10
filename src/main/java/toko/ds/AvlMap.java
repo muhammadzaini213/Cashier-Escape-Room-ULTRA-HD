@@ -190,7 +190,7 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
     public K maxKey() {
         if (root == null) return null;
         Node<K, V> n = root;
-        while (n.left != null) n = n.left;
+        while (n.right != null) n = n.right;
         return n.key;
     }
 
