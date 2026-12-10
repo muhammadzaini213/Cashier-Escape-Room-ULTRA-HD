@@ -23,6 +23,13 @@ public class Catalog {
         return i;
     }
 
+    public void reduceStock(String sku, int qty) {
+        if (qty < 0) throw new IllegalArgumentException("jumlah negatif");
+        Item cur = find(sku);
+        if (cur.stock() < qty) throw new IllegalArgumentException("stok tidak cukup: " + sku);
+        items.put(sku, new Item(cur.sku(), cur.name(), cur.price(), cur.stock() - qty));
+    }
+
     public boolean remove(String sku) {
         return items.remove(sku) == null;
     }
