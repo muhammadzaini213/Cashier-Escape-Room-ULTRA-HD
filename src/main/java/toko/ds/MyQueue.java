@@ -41,7 +41,7 @@ public class MyQueue<T> {
     public Object[] toArray() {
         Object[] out = new Object[size];
         int i = 0;
-        for (Node<T> n = head; n.next != null; n = n.next) out[i++] = n.value;
+        for (Node<T> n = head; n != null; n = n.next) out[i++] = n.value;
         return out;
     }
 
