@@ -24,7 +24,7 @@ public class Catalog {
     }
 
     public boolean remove(String sku) {
-        return items.remove(sku) == null;
+        return items.remove(sku) != null;
     }
 
     public int size() {
