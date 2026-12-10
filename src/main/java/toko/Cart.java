@@ -8,7 +8,7 @@ import java.util.NoSuchElementException;
 
 /** Keranjang belanja dengan undo. Baris keranjang terurut menurut SKU. */
 public class Cart {
-    private record Op(String sku, int delta) {}
+    private record Op(String sku, int delta, int prevDiscount) {}
 
     private final Catalog catalog;
     private final MyMap<String, Integer> lines = new AvlMap<>();
@@ -24,18 +24,23 @@ public class Cart {
         catalog.find(sku);
         Integer cur = lines.get(sku);
         lines.put(sku, (cur == null ? 0 : cur) + qty);
-        history.push(new Op(sku, qty));
+        history.push(new Op(sku, qty, discountPercent));
     }
 
     public void remove(String sku) {
         Integer q = lines.remove(sku);
         if (q == null) throw new NoSuchElementException("tidak ada di keranjang: " + sku);
-        history.push(new Op(sku, -q));
+        history.push(new Op(sku, -q, discountPercent));
     }
 
     /** Membatalkan operasi terakhir; false jika tidak ada riwayat. */
     public boolean undo() {
+        if (history.isEmpty()) return false;
         Op op = history.pop();
+        if (op.sku() == null) {
+            discountPercent = op.prevDiscount();
+            return true;
+        }
         Integer cur = lines.get(op.sku());
         int now = (cur == null ? 0 : cur) - op.delta();
         if (now < 0) lines.remove(op.sku());
@@ -45,6 +50,7 @@ public class Cart {
 
     public void setDiscountPercent(int pct) {
         if (pct < 0 || pct > 100) throw new IllegalArgumentException("diskon 0..100");
+        history.push(new Op(null, 0, discountPercent));
         discountPercent = pct;
     }
 

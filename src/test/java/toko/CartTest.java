@@ -23,4 +23,13 @@ public class CartTest {
         cart.undo();
         assertEquals(0L, cart.subtotal());
     }
+
+    public static void testUndoMengembalikanDiskon() {
+        Cart cart = new Cart(catalog());
+        cart.add("A1", 1);
+        cart.setDiscountPercent(10);
+        assertEquals(61200L, cart.total());
+        cart.undo();
+        assertEquals(68000L, cart.total());
+    }
 }
