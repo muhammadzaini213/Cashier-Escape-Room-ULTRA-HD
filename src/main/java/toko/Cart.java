@@ -38,7 +38,7 @@ public class Cart {
         Op op = history.pop();
         Integer cur = lines.get(op.sku());
         int now = (cur == null ? 0 : cur) - op.delta();
-        if (now < 0) lines.remove(op.sku());
+        if (now <= 0) lines.remove(op.sku());
         else lines.put(op.sku(), now);
         return true;
     }
