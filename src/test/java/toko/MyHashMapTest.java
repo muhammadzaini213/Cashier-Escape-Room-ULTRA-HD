@@ -29,4 +29,15 @@ public class MyHashMapTest {
         assertEquals(null, m.get("x"));
         assertTrue(!m.containsKey("x"), "x seharusnya tidak ada");
     }
+
+    public static void testResizeMempertahankanSemuaRantaiBucket() {
+        MyMap<Integer, String> m = new MyHashMap<>();
+        for (int i = 0; i < 200; i++) {
+            m.put(i * 256, "v" + i);
+        }
+        assertEquals(200, m.size());
+        for (int i = 0; i < 200; i++) {
+            assertEquals("v" + i, m.get(i * 256));
+        }
+    }
 }
