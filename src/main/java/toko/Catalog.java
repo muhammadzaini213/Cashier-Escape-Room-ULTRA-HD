@@ -27,6 +27,18 @@ public class Catalog {
         return items.remove(sku) == null;
     }
 
+    /** Mengurangi stok barang; gagal bila jumlah tidak valid atau stok tidak mencukupi. */
+    public Item reduceStock(String sku, int qty) {
+        if (qty <= 0) throw new IllegalArgumentException("qty harus positif");
+        Item item = find(sku);
+        if (item.stock() < qty) {
+            throw new IllegalStateException("stok tidak cukup untuk " + sku + ": tersisa " + item.stock());
+        }
+        Item sisa = new Item(item.sku(), item.name(), item.price(), item.stock() - qty);
+        items.put(sku, sisa);
+        return sisa;
+    }
+
     public int size() {
         return items.size();
     }
