@@ -71,8 +71,8 @@ public final class Sorter {
 
     /** Membalik urutan array. */
     public static <T> void reverse(T[] a) {
-        for (int i = 0; i < a.length; i++) {
-            swap(a, i, a.length - 1 - i);
+        for (int i = 0, j = a.length - 1; i < j; i++, j--) {
+            swap(a, i, j);
         }
     }
 
