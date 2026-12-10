@@ -1,6 +1,7 @@
 package toko;
 
 import static toko.testkit.T.assertEquals;
+import static toko.testkit.T.assertTrue;
 
 public class CartTest {
     private static Catalog catalog() {
@@ -22,5 +23,15 @@ public class CartTest {
         cart.add("A1", 2);
         cart.undo();
         assertEquals(0L, cart.subtotal());
+    }
+
+    public static void testUndoTambahMenghapusBarisNol() {
+        Catalog cat = catalog();
+        Cart cart = new Cart(cat);
+        cart.add("A1", 2);
+        cart.undo();
+        assertEquals(0, cart.lines().size());
+        assertEquals(null, cart.lines().get("A1"));
+        assertTrue(!Receipt.render(cart, cat).contains("A1"), "struk tidak boleh memuat baris berjumlah 0");
     }
 }
