@@ -29,4 +29,17 @@ public class MyHashMapTest {
         assertEquals(null, m.get("x"));
         assertTrue(!m.containsKey("x"), "x seharusnya tidak ada");
     }
+
+    public static void testResizeMempertahankanSemuaEntriCollision() {
+        MyMap<Integer, String> m = new MyHashMap<>();
+        m.put(0, "nol");
+        m.put(4, "empat");
+        m.put(8, "delapan");
+        m.put(12, "dua belas");
+        assertEquals(4, m.size());
+        assertEquals("nol", m.get(0));
+        assertEquals("empat", m.get(4));
+        assertEquals("delapan", m.get(8));
+        assertEquals("dua belas", m.get(12));
+    }
 }
