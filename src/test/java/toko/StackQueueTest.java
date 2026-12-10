@@ -28,4 +28,12 @@ public class StackQueueTest {
         assertEquals("a", q.dequeue());
         assertEquals("b", q.dequeue());
     }
+
+    public static void testStackContainsElemenDasar() {
+        MyStack<String> s = new MyStack<>();
+        s.push("dasar");
+        s.push("tengah");
+        s.push("puncak");
+        assertEquals(true, s.contains("dasar"));
+    }
 }

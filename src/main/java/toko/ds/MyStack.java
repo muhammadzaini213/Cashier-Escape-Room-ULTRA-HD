@@ -28,7 +28,7 @@ public class MyStack<T> {
 
     /** True bila ada elemen yang equals value (dari dasar sampai puncak). */
     public boolean contains(T value) {
-        for (int i = 1; i < size; i++) {
+        for (int i = 0; i < size; i++) {
             if (data[i].equals(value)) return true;
         }
         return false;
