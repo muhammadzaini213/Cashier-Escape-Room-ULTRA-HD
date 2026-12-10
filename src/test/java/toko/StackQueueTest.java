@@ -28,4 +28,8 @@ public class StackQueueTest {
         assertEquals("a", q.dequeue());
         assertEquals("b", q.dequeue());
     }
+
+    public static void testPeekStackKosongMelemparNoSuchElementException() {
+    assertThrows(NoSuchElementException.class, () -> new MyStack<Integer>().peek());
+    }
 }
