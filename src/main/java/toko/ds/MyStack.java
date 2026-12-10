@@ -23,6 +23,7 @@ public class MyStack<T> {
 
     @SuppressWarnings("unchecked")
     public T peek() {
+        if (size == 0) throw new NoSuchElementException("stack kosong");
         return (T) data[size - 1];
     }
 
