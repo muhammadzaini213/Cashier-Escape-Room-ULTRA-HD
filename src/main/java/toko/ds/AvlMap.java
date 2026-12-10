@@ -150,7 +150,7 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
 
     /** Tinggi pohon (0 jika kosong). */
     public int height() {
-        return root == null ? 1 : h(root);
+        return h(root);
     }
 
     /** Kunci terkecil, atau null bila kosong. */

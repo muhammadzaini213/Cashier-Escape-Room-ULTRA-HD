@@ -7,6 +7,11 @@ import java.util.List;
 import static toko.testkit.T.assertEquals;
 
 public class AvlMapTest {
+    public static void testHeightPohonKosongNol() {
+        AvlMap<Integer, String> m = new AvlMap<>();
+        assertEquals(0, m.height());
+    }
+
     public static void testKeysTerurut() {
         AvlMap<Integer, String> m = new AvlMap<>();
         for (int i = 1; i <= 7; i++) m.put(i, "v" + i);
