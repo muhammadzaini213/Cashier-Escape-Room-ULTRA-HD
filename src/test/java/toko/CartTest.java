@@ -23,4 +23,25 @@ public class CartTest {
         cart.undo();
         assertEquals(0L, cart.subtotal());
     }
+
+    public static void testUndoDiskon() {
+        Cart cart = new Cart(catalog());
+        cart.add("A1", 1);
+        cart.setDiscountPercent(10);
+        assertEquals(61200L, cart.total());
+        assertEquals(true, cart.undo());
+        assertEquals(68000L, cart.total());
+    }
+
+    public static void testUndoDiskonBertingkat() {
+        Cart cart = new Cart(catalog());
+        cart.add("A1", 1);
+        cart.setDiscountPercent(10);
+        cart.setDiscountPercent(25);
+        assertEquals(51000L, cart.total());
+        assertEquals(true, cart.undo());
+        assertEquals(61200L, cart.total());
+        assertEquals(true, cart.undo());
+        assertEquals(68000L, cart.total());
+    }
 }
