@@ -1,13 +1,12 @@
 package toko;
 
-import toko.ds.MyHashMap;
-import toko.ds.MyMap;
-import toko.sort.Sorter;
-
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.NoSuchElementException;
+import toko.ds.MyHashMap;
+import toko.ds.MyMap;
+import toko.sort.Sorter;
 
 /** Katalog barang, diindeks per SKU. */
 public class Catalog {
@@ -31,7 +30,15 @@ public class Catalog {
         return items.size();
     }
 
-    /** Barang diurutkan menaik berdasarkan harga. */
+    /**
+     * Barang diurutkan menaik berdasarkan harga.
+     *
+     * <p>Menggunakan Merge Sort dibanding Quick Sort karena:
+     * <ul>
+     *   <li><b>Stabil (Stable Sort):</b> Barang dengan harga yang sama tetap mempertahankan urutan relatifnya.</li>
+     *   <li><b>Kompleksitas Terjamin:</b> Selalu O(n log n) pada semua kasus (termasuk worst-case), sedangkan Quick Sort bisa jatuh ke O(n^2).</li>
+     * </ul>
+     */
     public List<Item> sortedByPrice() {
         List<String> skus = items.keys();
         Item[] arr = new Item[skus.size()];
