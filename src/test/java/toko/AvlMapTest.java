@@ -7,6 +7,14 @@ import java.util.List;
 import static toko.testkit.T.assertEquals;
 
 public class AvlMapTest {
+    public static void testContainsKeyKunciLebihBesarYangTidakAdaFalse() {
+        AvlMap<Integer, String> m = new AvlMap<>();
+        m.put(10, "sepuluh");
+        m.put(20, "dua puluh");
+        assertEquals(true, m.containsKey(20));
+        assertEquals(false, m.containsKey(30));
+    }
+
     public static void testKeysTerurut() {
         AvlMap<Integer, String> m = new AvlMap<>();
         for (int i = 1; i <= 7; i++) m.put(i, "v" + i);
