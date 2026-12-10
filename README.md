@@ -20,7 +20,8 @@
   <img src="assets/preview-struk.svg" width="48%" alt="Struk hasil checkout">
 </p>
 
-> Output ASCII dengan pemisah baris `"\n"` eksplisit, sama di Linux, macOS, dan Windows.
+> Input dan output terminal mengikuti charset console; alur yang dialihkan memakai UTF-8.
+> Pemisah baris tetap `"\n"` agar nama barang beraksen mengikuti encoding terminal Windows.
 
 ## Features
 

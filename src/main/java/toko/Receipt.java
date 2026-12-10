@@ -1,6 +1,6 @@
 package toko;
 
-/** Mencetak struk sebagai teks ASCII dengan pemisah baris "\n". */
+/** Mencetak struk sebagai teks dengan pemisah baris "\n". */
 public final class Receipt {
     private Receipt() {}
 
