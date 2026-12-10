@@ -21,4 +21,15 @@ public class AvlMapTest {
         assertEquals(4, m.size());
         assertEquals(List.of(1, 2, 4, 5), m.keys());
     }
+
+    public static void testCountRangeMenghitungBatasAtas() {
+        AvlMap<Integer, String> m = new AvlMap<>();
+        m.put(1, "v1");
+        m.put(3, "v3");
+        m.put(5, "v5");
+        m.put(7, "v7");
+        m.put(9, "v9");
+        assertEquals(3, m.countRange(3, 7));
+        assertEquals(1, m.countRange(7, 7));
+    }
 }
