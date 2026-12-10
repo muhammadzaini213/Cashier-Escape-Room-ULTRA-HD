@@ -181,7 +181,7 @@ public class AvlMap<K extends Comparable<K>, V> implements MyMap<K, V> {
     public int countRange(K lo, K hi) {
         int n = 0;
         for (K k : keys()) {
-            if (k.compareTo(lo) >= 0 && k.compareTo(hi) < 0) n++;
+            if (k.compareTo(lo) >= 0 && k.compareTo(hi) <= 0) n++;
         }
         return n;
     }

@@ -14,6 +14,14 @@ public class AvlMapTest {
         assertEquals(7, m.size());
     }
 
+    public static void testCountRange() {
+        AvlMap<Integer, String> m = new AvlMap<>();
+        m.put(3, "v3");
+        m.put(5, "v5");
+        m.put(7, "v7");
+        assertEquals(3, m.countRange(3, 7));
+    }
+
     public static void testRemove() {
         AvlMap<Integer, String> m = new AvlMap<>();
         for (int i = 1; i <= 5; i++) m.put(i, "v" + i);
