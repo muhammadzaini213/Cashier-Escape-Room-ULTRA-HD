@@ -3,6 +3,7 @@ package toko.ds;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 /** Hash map dengan chaining dan resize otomatis. */
 public class MyHashMap<K, V> implements MyMap<K, V> {
@@ -92,8 +93,8 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
     /** True bila ada nilai yang equals value. */
     public boolean containsValue(V value) {
         for (Node<K, V> head : table) {
-            for (Node<K, V> n = head; n.next != null; n = n.next) {
-                if (n.value.equals(value)) return true;
+            for (Node<K, V> n = head; n != null; n = n.next) {
+                if (Objects.equals(n.value, value)) return true;
             }
         }
         return false;
