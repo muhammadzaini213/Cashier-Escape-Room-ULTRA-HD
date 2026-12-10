@@ -29,4 +29,8 @@ public class MyHashMapTest {
         assertEquals(null, m.get("x"));
         assertTrue(!m.containsKey("x"), "x seharusnya tidak ada");
     }
+        public static void testPutKunciBaruMengembalikanNull() {
+        MyMap<String, Integer> m = new MyHashMap<>();
+        assertEquals(null, m.put("x", 1));
+    }
 }
