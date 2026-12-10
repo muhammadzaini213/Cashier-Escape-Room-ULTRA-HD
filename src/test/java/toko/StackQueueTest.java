@@ -7,6 +7,7 @@ import java.util.NoSuchElementException;
 
 import static toko.testkit.T.assertEquals;
 import static toko.testkit.T.assertThrows;
+import static toko.testkit.T.assertTrue;
 
 public class StackQueueTest {
     public static void testStackLifo() {
@@ -27,5 +28,15 @@ public class StackQueueTest {
         q.enqueue("b");
         assertEquals("a", q.dequeue());
         assertEquals("b", q.dequeue());
+    }
+
+    public static void testStackClearMengosongkanSemua() {
+        MyStack<Integer> s = new MyStack<>();
+        s.push(10);
+        s.push(20);
+        s.push(30);
+        s.clear();
+        assertEquals(0, s.size());
+        assertTrue(s.isEmpty(), "stack harus kosong setelah clear");
     }
 }
