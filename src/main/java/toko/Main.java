@@ -87,8 +87,9 @@ public class Main {
         }
         String q = ask(in, out, "Jumlah: ");
         if (q == null) return;
-        cart.add(items.get(idx - 1).sku(), parse(q));
-        out.print("Ditambahkan.\n");
+        int qty = parse(q);
+        cart.add(items.get(idx - 1).sku(), qty);
+        out.print(qty == 0 ? "Jumlah 0; keranjang tidak berubah.\n" : "Ditambahkan.\n");
     }
 
     private static void removeFromCart(BufferedReader in, PrintStream out, Catalog catalog, Cart cart) throws IOException {

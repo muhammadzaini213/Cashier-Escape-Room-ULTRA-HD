@@ -27,6 +27,14 @@ public class MainMenuTest {
         assertTrue(jalankan("abc\n0\n").contains("Pilihan tidak valid."), "harus menolak input bukan angka");
     }
 
+    public static void testTambahBarangJumlahNolDiterimaSebagaiNoOp() throws IOException {
+        String out = jalankan("2\n1\n0\n0\n");
+        assertTrue(out.contains("Jumlah 0; keranjang tidak berubah."),
+                "jumlah nol harus diterima sebagai no-op");
+        assertTrue(!out.contains("Error:"), "jumlah nol tidak boleh menghasilkan error");
+        assertTrue(out.contains("Keranjang: 0 baris"), "keranjang harus tetap kosong");
+    }
+
     public static void testInputHabisTanpaCrash() throws IOException {
         jalankan("");
     }
