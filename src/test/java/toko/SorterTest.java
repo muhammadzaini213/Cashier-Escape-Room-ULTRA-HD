@@ -8,6 +8,11 @@ import java.util.Comparator;
 import static toko.testkit.T.assertEquals;
 
 public class SorterTest {
+    public static void testBinarySearchKeyTidakAdaMengembalikanMinusSatu() {
+        Integer[] a = {1, 3, 5, 7};
+        assertEquals(-1, Sorter.binarySearch(a, 4, Comparator.naturalOrder()));
+    }
+
     public static void testMergeSortAngka() {
         Integer[] a = {5, 2, 9, 1, 7};
         Sorter.mergeSort(a, Comparator.naturalOrder());
