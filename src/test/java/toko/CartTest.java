@@ -23,4 +23,9 @@ public class CartTest {
         cart.undo();
         assertEquals(0L, cart.subtotal());
     }
+
+    public static void testUndoTanpaRiwayatMengembalikanFalse() {
+        Cart cart = new Cart(catalog());
+        assertEquals(false, cart.undo());
+    }
 }

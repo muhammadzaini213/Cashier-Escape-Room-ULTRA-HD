@@ -35,6 +35,7 @@ public class Cart {
 
     /** Membatalkan operasi terakhir; false jika tidak ada riwayat. */
     public boolean undo() {
+        if (history.isEmpty()) return false;
         Op op = history.pop();
         Integer cur = lines.get(op.sku());
         int now = (cur == null ? 0 : cur) - op.delta();
