@@ -28,4 +28,10 @@ public class StackQueueTest {
         assertEquals("a", q.dequeue());
         assertEquals("b", q.dequeue());
     }
+        public static void testContainsElemenTerakhir() {
+        MyQueue<String> q = new MyQueue<>();
+        q.enqueue("a");
+        q.enqueue("b");
+        assertEquals(true, q.contains("b"));
+    }
 }
