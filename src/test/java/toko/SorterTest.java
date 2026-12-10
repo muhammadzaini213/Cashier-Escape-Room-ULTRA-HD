@@ -19,4 +19,16 @@ public class SorterTest {
         Sorter.bubbleSort(a, Comparator.naturalOrder());
         assertEquals("[1, 2, 3]", Arrays.toString(a));
     }
+
+    public static void testInsertionSortDuaElemen() {
+        Integer[] a = {2, 1};
+        Sorter.insertionSort(a, Comparator.naturalOrder());
+        assertEquals("[1, 2]", Arrays.toString(a));
+    }
+
+    public static void testInsertionSortMenggeserSampaiIndeksNol() {
+        Integer[] a = {4, 3, 2, 1};
+        Sorter.insertionSort(a, Comparator.naturalOrder());
+        assertEquals("[1, 2, 3, 4]", Arrays.toString(a));
+    }
 }
