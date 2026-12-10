@@ -49,11 +49,14 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
     @SuppressWarnings("unchecked")
     private void resize() {
         Node<K, V>[] bigger = (Node<K, V>[]) new Node[table.length * 2];
-        for (Node<K, V> n : table) {
-            if (n != null) {
+        for (Node<K, V> head : table) {
+            Node<K, V> n = head;
+            while (n != null) {
+                Node<K, V> next = n.next;
                 int i = index(n.key, bigger.length);
                 n.next = bigger[i];
                 bigger[i] = n;
+                n = next;
             }
         }
         table = bigger;
